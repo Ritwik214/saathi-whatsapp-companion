@@ -191,7 +191,7 @@ counted in `/admin` either way.
    a temporary token, and the **Phone Number ID**. Add your own number as a
    test recipient and send yourself a test message from the dashboard.
 3. Copy into your host's env vars:
-   - `WHATSAPP_PHONE_NUMBER_ID` = Phone Number ID from API Setup
+   - `WHATSAPP_DISPLAY_NUMBER` (public number for the landing-page Chat on WhatsApp button) and `WHATSAPP_PHONE_NUMBER_ID` = Phone Number ID from API Setup
    - `WHATSAPP_TOKEN` = token (temporary for testing; for production create a
      **System User** in Business Settings, assign the app + WhatsApp account,
      and generate a permanent token with `whatsapp_business_messaging` and

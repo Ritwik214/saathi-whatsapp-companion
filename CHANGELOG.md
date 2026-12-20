@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.1
+- Landing page now has a big **Chat on WhatsApp** button (wa.me deep link with prefilled "Hi Saathi") when `WHATSAPP_DISPLAY_NUMBER` is set; shows a launching-soon state until then.
+
 ## 1.1.0 — 2026-12-20
 
 **Completely free mode (₹0 beta)** — run Saathi for ₹0 on Render free
