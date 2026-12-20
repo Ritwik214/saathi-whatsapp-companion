@@ -1,0 +1,54 @@
+# Render Blueprint — push to GitHub, then Render > New > Blueprint > repo.
+# Defaults to the completely-free stack: free plan + FREE_MODE + Groq preset.
+# Secret values are prompted for; never commit real secrets.
+# To go paid/scale: set FREE_MODE=false, upgrade the plan, add a real
+# WhatsApp number + permanent token (see README).
+services:
+  - type: web
+    name: saathi-whatsapp-ai-companion
+    runtime: node
+    plan: free
+    buildCommand: echo "No dependencies to install"
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_NAME
+        value: Saathi — WhatsApp AI Companion
+      - key: GRAPH_API_VERSION
+        value: v22.0
+      - key: FREE_MODE
+        value: "true"
+      - key: AI_PROVIDER
+        value: groq
+      - key: AI_MODEL
+        value: openai/gpt-oss-120b
+      - key: STORE_PATH
+        value: ./data/users.json
+      - key: DEFAULT_TIMEZONE
+        value: Asia/Kolkata
+      - key: WHATSAPP_PROACTIVE_TEMPLATE_LANG
+        value: en_US
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: WHATSAPP_PROACTIVE_TEMPLATE
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
+# Note: Render free-plan filesystem is ephemeral — data/users.json resets on
+# sleep/redeploy. That is why the free stack uses Upstash Redis (free tier)
+# for state: set UPSTASH_REDIS_REST_URL/TOKEN above. Without them the app
+# still runs, but user memory resets whenever the service sleeps.

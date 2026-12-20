@@ -1,0 +1,14 @@
+{
+  "name": "whatsapp-ai-companion-connector",
+  "version": "1.1.0",
+  "description": "Saathi \u2014 a deployable, self-hostable WhatsApp AI companion (male/female personas, 14 languages, Friend & Couple Mode, completely-free \u20b90 beta mode) using the official Meta WhatsApp Cloud API. Zero dependencies.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}
