@@ -55,6 +55,9 @@ function loadConfig(env = process.env) {
     whatsapp: {
       token: env.WHATSAPP_TOKEN || '',
       phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID || '',
+      // Public number people message (digits with country code, e.g. 9198...).
+      // Used only for the landing-page "Chat on WhatsApp" wa.me button.
+      displayNumber: String(env.WHATSAPP_DISPLAY_NUMBER || '').replace(/\D/g, ''),
       verifyToken: env.WHATSAPP_VERIFY_TOKEN || '',
       appSecret: env.WHATSAPP_APP_SECRET || '',
       graphApiVersion: env.GRAPH_API_VERSION || 'v22.0',

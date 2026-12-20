@@ -44,6 +44,10 @@ footer{margin-top:56px;padding-top:22px;border-top:1px solid #ffffff14;color:var
 footer a{color:var(--accent)}
 table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1px solid #ffffff14;text-align:left}
 .small{color:var(--muted);font-size:14px}
+.cta{display:inline-block;background:var(--accent);color:#06281a;font-weight:800;font-size:18px;padding:15px 34px;border-radius:999px;text-decoration:none;margin:26px 0 6px;box-shadow:0 10px 30px #25d36644}
+.cta:hover{background:#3be377}
+.cta-note{color:var(--muted);font-size:14px;margin:6px 0 0}
+.cta-disabled{display:inline-block;background:var(--card2);color:var(--muted);font-weight:700;font-size:16px;padding:14px 30px;border-radius:999px;margin:26px 0 6px;border:1px solid #ffffff1f}
 </style></head><body><div class="wrap">
 <nav><div class="logo">💬 ${esc(appName.split('—')[0].trim())}<span>.</span></div>
 <div><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></nav>
@@ -54,6 +58,12 @@ ${body}
 }
 
 function landingPage(config) {
+  const displayNumber = String((config.whatsapp && config.whatsapp.displayNumber) || '').replace(/\D/g, '');
+  const chatCta = displayNumber
+    ? `<a class="cta" href="https://wa.me/${displayNumber}?text=${encodeURIComponent('Hi Saathi')}" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+  <p class="cta-note">Tap, send “Hi”, choose your language — setup takes one minute. No download, no sign-up.</p>`
+    : `<span class="cta-disabled">💬 WhatsApp chat launching soon</span>
+  <p class="cta-note">The WhatsApp number is being connected. Check back shortly.</p>`;
   const languages = LANGUAGES.map(
     (l) => `<span class="chip">${esc(l.nativeName)}${l.nativeName !== l.englishName ? ` · ${esc(l.englishName)}` : ''}</span>`
   ).join('');
@@ -66,6 +76,7 @@ function landingPage(config) {
   <span class="badge">WhatsApp AI Companion · 18+</span>
   <h1>Someone to talk to,<br><span class="grad">in your language.</span></h1>
   <p class="sub">Choose your language, pick a male or female AI companion, and chat on WhatsApp — as a friend, or in Couple Mode with good-morning texts, check-ins and playful teasing.</p>
+  ${chatCta}
   <div class="chat" aria-label="Example chat">
     <div class="bubble them">Good morninggg ☀️ Neend achhi aayi?</div>
     <div class="bubble me">Haan, abhi utha. Tum?</div>
